@@ -1,4 +1,95 @@
+#define NOMINMAX
+#include "Test.hpp"
+#include <Windows.h>
+//#include <iostream>
+#include <string>
+#include <limits>
+#include <io.h> //set_mode, _fileno
+#include <fcntl.h> //_O_U16TEXT
+
+int main()
+{
+	_setmode(_fileno(stdin), _O_U16TEXT);
+	_setmode(_fileno(stdout), _O_U16TEXT);
+
+
+	PrintHello();
+	system("pause");
+
+
+
+	/*
+		//использовали						//сейчас будем использовать
+			std::string								std::wstring (он теперь не utf-8 а utf-16. это широкая строка (wide string))
+			char - 1 байт							wchar_t - 2 байта
+			std::cout								std::wcout
+			std::cin								std::wcin
+			std::getline							std::getline
+			std::endl								std::endl
+
+			"Text"									L"Text"
+			'f'										L'f'
+	*/
+
+	std::wstring name = L"Hello world";
+	std::wcout << name;
+	/*
+	std::wcout << name << L'\n' << std::endl;
+	*/
+
+	size_t position = name.find(L"World");
+	std::wcerr << position << L"\n\n";
+
+	// найти слово в строке (возврат позиции)
+	if (position != std::wstring::npos)
+	{
+		std::wcout << L"Слово найдено\n";
+	}
+	
+	// возврат какого то участка строки
+	// с какого индекса, сколько символов читать
+	std::wcout << name.substr(4, 5) << L"\n" << name << L"\n\n";
+
+	// вырезка
+	name.erase(4, 5);
+	std::wcout << name << L"\n\n";
+
+	// вставка
+	name.insert(3, L"Привет Мир		");
+	std::wcout << name << L"\n\n";
+
+	// замена   //с какого индекса начать, сколько слов вырезать, что вставить
+	name.replace(5, 4, L"Толя");
+	std::wcout << name << L"\n\n";
+
+	// очистка строки
+	name.clear();
+	if (name.empty())
+	{
+		std::wcout << L"Строка пустая\n\n";
+	}
+
+	
+
+	/*
+	std::wstring one, two;
+	std::wcout << L"\nВведите первый текст: ";
+	std::getline(std::wcin, one, L'\n');
+	std::wcout << L"\nВведите второй текст: ";	
+	std::getline(std::wcin, two, L'\n');
+	*/
+
+	return 0;
+}
+
+
+
+
+
+
+
 //практика строк. система авторизацции пользователя
+/*
 #define NOMINMAX
 #include <iostream>
 #include <Windows.h>
@@ -130,17 +221,7 @@ int main()
 
 	return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
+*/
 
 
 
